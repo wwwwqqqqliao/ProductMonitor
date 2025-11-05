@@ -1,0 +1,22 @@
+﻿<UserControl x:Class="ProductMonitor.UserControls.RingUC"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ProductMonitor.UserControls"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="450">
+    <Grid x:Name="layOutGrid" >
+            <!--画圆环-->
+        <Ellipse Width="{Binding ElementName=layOutGrid , Path=ActualWidth}"
+                 Height="{Binding ElementName=layOutGrid,Path=ActualHeight}"
+                 Stroke="#22ffffff" StrokeThickness="8" Fill="Transparent"/>
+        <Path x:Name="path" Stroke="Orange" StrokeThickness="6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+        <TextBlock x:Name="valueTextBlock"  Foreground="White"  FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Run Text="{ Binding PercentValue,Mode=TwoWay,RelativeSource={RelativeSource AncestorType=UserControl} ,StringFormat= {}{0:#}}" FontSize="16"></Run>
+            <Run Text="%" FontSize="12"></Run>
+        </TextBlock>
+
+
+    </Grid>
+</UserControl>
